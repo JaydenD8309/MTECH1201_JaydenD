@@ -1,0 +1,122 @@
+ /*
+ let tiles=[];
+ let placemat=[];
+ let score=1;
+ let LastScore;
+ let state=0;
+ let songtime;
+ 
+
+function setup() {
+  createCanvas(600, 600);
+   tiles.push(new Tile(100,100,50,50, "red"));
+   tiles.push(new Tile(250,100,50,50, "red"));
+   tiles.push(new Tile(400,100,50,50, "red"));
+     LastScore=score-1;
+}
+
+function draw() {
+  background(40);
+  songtime=millis();
+
+  if (songtime >= 1000) {
+  text("lastscore:" + LastScore, 10, 70);
+  
+  if (score > LastScore) {
+for (let i = 0; i < tiles.length; i++) {
+    tiles[i].show();
+    tiles[i].move(1);
+    if(tiles[i].y > 500){ 
+      LastScore = LastScore+1;
+      print("MISS");
+      tiles[i].y=0;
+      text("lastscore:" + LastScore, 10, 70);
+  }
+  }
+  if(LastScore >= score){
+    text("MISS", 10, 50);
+  }
+
+  }
+  fill(255,100);
+  rect(100,400,50,50);
+  rect(250,400,50,50);
+  rect(400,400,50,50);
+  
+
+  textSize(20);
+  text("Score: " + score, 10, 30);
+
+
+  
+  if (tiles[0].y>450 && tiles[0].y<350){
+  keyPressed();
+  }
+
+
+}
+}
+
+
+
+class Tile {
+  constructor (x, y, w, h, color){
+    this.x=x;
+    this.y=y;
+    this.w=w;
+    this.h=h;
+    this.color=color;
+  }
+
+  show(){
+    fill(this.color);
+    rect(this.x, this.y, this.w, this.h);
+  }
+
+  move(y){
+    this.y+=y;
+  }
+}
+
+function keyPressed(){
+  if (key === 'a'){
+    
+    if (tiles[0].y<450 && tiles[0].y>350){
+    tiles[0].y=0;
+    score++;
+    } 
+
+  }
+
+  if (key === 's'){
+    
+    if (tiles[1].y<450 && tiles[1].y>350){
+    tiles[1].y=0;
+    score++;
+    } 
+
+  }
+
+  if (key === 'd'){
+    
+    if (tiles[2].y<450 && tiles[2].y>350){
+    tiles[2].y=0;
+    score++;
+    } 
+
+  }
+
+  function stateChange(){
+  
+    if (state==1){
+      d
+    }
+
+  }
+
+}
+
+//drums or some sort of symbol for the tiles.
+//different speeds for songs/tiles.
+//add more color/make more visually appealing.
+//tile press reactivity.
